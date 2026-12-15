@@ -1,4 +1,3 @@
-import { SiteFooter } from "@/components/public/site-footer";
 import { SiteHeader } from "@/components/public/site-header";
 
 export default function Loading() {
@@ -9,7 +8,7 @@ export default function Loading() {
         id="main-content"
         aria-busy="true"
         aria-live="polite"
-        className="mx-auto flex min-h-[60vh] max-w-[720px] flex-col items-center justify-center px-7 py-16 text-center"
+        className="mx-auto flex min-h-[calc(100vh-var(--header-height))] max-w-[720px] flex-col items-center justify-center px-7 py-16 text-center"
       >
         <span
           aria-hidden="true"
@@ -17,7 +16,6 @@ export default function Loading() {
         />
         <p className="m-0 text-sm font-bold text-ink-soft">Memuat katalog...</p>
       </main>
-      <SiteFooter />
     </>
   );
 }

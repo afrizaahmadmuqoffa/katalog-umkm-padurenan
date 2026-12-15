@@ -114,8 +114,7 @@ export function HomePage({
               </h1>
             </div>
             <p className="hero-lede mt-6 max-w-[54ch] text-[17px] leading-[1.65] text-ink-soft">
-              Temukan perajin bordir dan konveksi warga Desa Padurenan. Cari lapak, buka
-              ceritanya, lalu hubungi langsung.
+              Temukan perajin bordir dan konveksi warga Desa Padurenan.
             </p>
 
             <div className="search-block mt-[30px]">

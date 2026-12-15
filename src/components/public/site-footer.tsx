@@ -8,7 +8,7 @@ export function SiteFooter() {
               Katalog UMKM Bordir dan Konveksi Desa Padurenan
             </h2>
             <p className="m-0 text-[13px] leading-[1.6] text-[#D8C4A9]">
-              Satu tempat untuk menemukan lapak warga.
+              Satu tempat untuk menemukan lapak bordir dan konveksi warga Desa Padurenan.
             </p>
           </div>
         </div>
