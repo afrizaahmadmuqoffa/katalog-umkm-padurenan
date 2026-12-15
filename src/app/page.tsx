@@ -1,0 +1,38 @@
+﻿export const dynamic = "force-dynamic";
+
+import type { Metadata } from "next";
+import { HomePage } from "@/components/public/home-page";
+import { listPublishedBusinesses } from "@/lib/businesses";
+import { createClient } from "@/lib/supabase/server";
+import type { CategoryFilter } from "@/types";
+
+export const metadata: Metadata = {
+  title: "Katalog UMKM Bordir dan Konveksi Desa Padurenan",
+  description:
+    "Katalog UMKM bordir dan konveksi warga Desa Padurenan. Cari lapak, lihat detail, lalu hubungi langsung melalui WhatsApp atau Google Maps.",
+};
+
+export default async function Page({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  const query = typeof params.q === "string" ? params.q : "";
+  const rawCategory = typeof params.kategori === "string" ? params.kategori : "";
+  const category: CategoryFilter = ["bordir", "konveksi"].includes(rawCategory)
+    ? (rawCategory as CategoryFilter)
+    : "semua";
+
+  const supabase = await createClient();
+  const businesses = await listPublishedBusinesses(supabase);
+
+  return (
+    <HomePage
+      initialQuery={query}
+      initialCategory={category}
+      businesses={businesses}
+    />
+  );
+}
+
