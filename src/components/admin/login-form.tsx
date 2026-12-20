@@ -4,12 +4,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import type { FormEvent } from "react";
-import { RawArt } from "@/components/art/art";
-import { ledger, spoolMark } from "@/components/art/pixel-art";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { inputClasses, labelClasses } from "@/components/ui/forms";
-import { useBodyClass } from "@/hooks/use-body-class";
 import { useDocumentTitle } from "@/hooks/use-document-title";
 import { signInAdmin } from "@/lib/actions/auth";
 import { useToast } from "@/components/providers/toast-provider";
@@ -25,7 +22,6 @@ export function LoginForm() {
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
 
-  useBodyClass("login-body");
   useDocumentTitle("Masuk ruang kelola — Katalog UMKM Padurenan");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -59,62 +55,28 @@ export function LoginForm() {
   return (
     <main
       id="main-content"
-      className="login-shell route-enter grid min-h-screen grid-cols-[minmax(340px,0.92fr)_minmax(420px,1.08fr)] animate-route-in"
+      className="login-shell route-enter flex min-h-screen flex-col items-center justify-center px-7 py-12 animate-route-in"
       tabIndex={-1}
     >
-      <aside
-        className="login-aside relative flex flex-col justify-between gap-10 overflow-hidden bg-ink px-12 pb-9 pt-11 text-paper"
-        aria-label="Ruang kelola katalog desa"
-      >
-        <div className="login-aside-brand relative z-[1]">
-          <div>
-            <strong className="block text-sm tracking-[0.01em]">Katalog UMKM</strong>
-            <span className="block text-[10.5px] font-extrabold uppercase tracking-[0.15em] text-[#D8C4A9]">
-              Desa Padurenan
-            </span>
-          </div>
-        </div>
-        <div className="login-aside-copy relative z-[1] max-w-[390px]">
-          <h1 className="mb-3.5 mt-0 font-pixel text-[clamp(1.5rem,2.8vw,2.15rem)] leading-[1.3] tracking-[-0.035em] text-paper">
-            Catatan lapak warga.
-          </h1>
-          <p className="m-0 text-sm leading-[1.65] text-[#D8C4A9]">
-            Ruang ini dipakai admin desa untuk menambah, memperbarui, dan mempublikasikan
-            data lapak. Tidak ada pendaftaran akun.
-          </p>
-          <div
-            className="login-art relative z-[1] mt-2 max-w-[430px] rounded-[3px] border-[1.5px] border-[rgba(240,200,106,0.55)] bg-surface p-2.5 [&_.pixel-art]:border [&_.pixel-art]:border-dashed [&_.pixel-art]:border-[rgba(59,42,30,0.35)]"
-            aria-hidden="true"
-          >
-            <RawArt html={ledger()} />
-          </div>
-        </div>
-        <div className="login-aside-foot relative z-[1] flex items-center justify-between gap-3.5 text-[11px] tracking-[0.03em] text-[#BFA98C]">
-          <span>Data Draft tidak tampil di katalog publik.</span>
-          <span className="block h-5 w-[18px]" aria-hidden="true">
-            <RawArt html={spoolMark()} className="h-full w-full" />
-          </span>
-        </div>
-      </aside>
-
-      <section className="login-main flex min-h-screen flex-col items-center justify-center px-7 py-12">
-        <div className="login-wrap flex w-full max-w-[430px] flex-col items-start">
-          <Link
-            className={buttonClasses("ghost", { size: "sm", className: "login-back mb-3 min-h-11 justify-start px-2" })}
-            href="/"
-          >
-            <Icon name="arrow-left" size="16" />
-            Kembali ke katalog
-          </Link>
-          <div className="login-card relative w-full rounded-[5px] border-2 border-ink bg-paper px-[34px] pb-[30px] pt-[34px] shadow-soft [&>*]:relative [&>*]:z-[1]">
-          <div className="login-brand-mobile mb-[22px] hidden">
+      <div className="login-wrap flex w-full max-w-[430px] flex-col items-start">
+        <Link
+          className={buttonClasses("ghost", { size: "sm", className: "login-back mb-3 min-h-11 justify-start px-2" })}
+          href="/"
+        >
+          <Icon name="arrow-left" size="16" />
+          Kembali ke katalog
+        </Link>
+        <div className="login-card relative w-full rounded-[5px] border-2 border-ink bg-paper px-[34px] pb-[30px] pt-[34px] shadow-soft [&>*]:relative [&>*]:z-[1]">
+          <div className="login-brand mb-[22px] flex items-center gap-2.5">
             <div>
-              <strong>Katalog UMKM</strong>
-              <span>Desa Padurenan</span>
+              <strong className="block text-[13px] leading-[1.3]">Katalog UMKM</strong>
+              <span className="block text-[9.5px] font-extrabold uppercase tracking-[0.12em] text-ink-soft">
+                Desa Padurenan
+              </span>
             </div>
           </div>
           <div className="login-head">
-            <h1 className="mb-[7px] mt-0 font-display text-[clamp(2.25rem,4.8vw,3rem)] font-normal leading-[0.95]">
+            <h1 className="mb-[7px] mt-0 font-display text-[clamp(2rem,4.2vw,2.65rem)] font-semibold leading-[1.06] tracking-[-0.022em]">
               Masuk ruang kelola
             </h1>
             <p className="mb-6 mt-0 max-w-[40ch] text-[13.5px] leading-[1.55] text-ink-soft">
@@ -194,11 +156,10 @@ export function LoginForm() {
             </Button>
           </form>
         </div>
-      </div>
-        <p className="login-main-foot mt-[18px] text-center text-[11px] text-ink-soft">
+        <p className="login-main-foot mt-[18px] w-full text-center text-[11px] text-ink-soft">
           Akses admin tidak ditampilkan di halaman publik.
         </p>
-      </section>
+      </div>
     </main>
   );
 }

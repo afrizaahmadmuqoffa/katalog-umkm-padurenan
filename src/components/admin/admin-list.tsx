@@ -4,18 +4,19 @@ import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import type { Business } from "@/types";
 import type { AdminStatusFilter } from "@/types";
-import { RawArt } from "@/components/art/art";
-import { emptyBasket } from "@/components/art/pixel-art";
 import { BusinessPhoto } from "@/components/public/business-photo";
 import { CategoryChips } from "@/components/public/category-chips";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { Pagination } from "@/components/ui/pagination";
 import { useDocumentTitle } from "@/hooks/use-document-title";
 import { useAdminActions } from "./use-admin-actions";
 import {
   filterAdminBusinesses,
   joinClasses,
   missingFields,
+  PAGE_SIZE,
+  paginateItems,
 } from "@/lib/utils";
 
 const SEARCH_INPUT =
@@ -72,6 +73,7 @@ function AdminRow({
               name={business.name}
               className="h-full w-full object-cover"
               sizes="54px"
+              compact
             />
           </div>
           <div className="cell-business-copy min-w-0">
@@ -154,14 +156,19 @@ function AdminRow({
 export function AdminList({ businesses }: { businesses: Business[] }) {
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState<AdminStatusFilter>("all");
+  const [page, setPage] = useState(1);
   const searchRef = useRef<HTMLInputElement>(null);
   const { quickPublish, deleteBusinessFlow } = useAdminActions();
 
-  useDocumentTitle("Daftar usaha — Ruang Kelola Padurenan");
+  useDocumentTitle("Daftar usaha â€” Ruang Kelola Padurenan");
 
   const filtered = useMemo(
     () => filterAdminBusinesses(businesses, query, status),
     [businesses, query, status]
+  );
+  const paged = useMemo(
+    () => paginateItems(filtered, page, PAGE_SIZE),
+    [filtered, page]
   );
 
   const counts = useMemo(
@@ -187,6 +194,7 @@ export function AdminList({ businesses }: { businesses: Business[] }) {
   function resetFilters() {
     setQuery("");
     setStatus("all");
+    setPage(1);
     searchRef.current?.focus();
   }
 
@@ -199,7 +207,7 @@ export function AdminList({ businesses }: { businesses: Business[] }) {
       </div>
       <div className="admin-title-row relative flex items-end justify-between gap-5 border-b-[1.5px] border-ink pb-5">
         <div>
-          <h1 className="admin-title m-0 font-display text-[clamp(2.1rem,4vw,2.9rem)] font-normal leading-[0.95]">
+          <h1 className="admin-title m-0 font-display text-[clamp(2rem,3.6vw,2.65rem)] font-semibold leading-[1.05] tracking-[-0.022em]">
             Daftar usaha
           </h1>
           <p className="admin-subtitle mb-0 mt-[5px] text-[13px] text-ink-soft">
@@ -221,7 +229,7 @@ export function AdminList({ businesses }: { businesses: Business[] }) {
             <Icon name="check-circle" />
           </span>
           <div className="stat-copy">
-            <strong className="num block font-display text-[28px] font-normal leading-none">
+            <strong className="num block font-body text-[28px] font-extrabold tabular-nums leading-none">
               {counts.published}
             </strong>
             <span className="mt-0.5 block text-[10.5px] font-black uppercase tracking-[0.08em] text-ink-soft">
@@ -237,7 +245,7 @@ export function AdminList({ businesses }: { businesses: Business[] }) {
             <Icon name="edit" />
           </span>
           <div className="stat-copy">
-            <strong className="num block font-display text-[28px] font-normal leading-none">
+            <strong className="num block font-body text-[28px] font-extrabold tabular-nums leading-none">
               {counts.draft}
             </strong>
             <span className="mt-0.5 block text-[10.5px] font-black uppercase tracking-[0.08em] text-ink-soft">
@@ -253,7 +261,7 @@ export function AdminList({ businesses }: { businesses: Business[] }) {
             <Icon name="alert" />
           </span>
           <div className="stat-copy">
-            <strong className="num block font-display text-[28px] font-normal leading-none">
+            <strong className="num block font-body text-[28px] font-extrabold tabular-nums leading-none">
               {counts.incomplete}
             </strong>
             <span className="mt-0.5 block text-[10.5px] font-black uppercase tracking-[0.08em] text-ink-soft">
@@ -280,10 +288,14 @@ export function AdminList({ businesses }: { businesses: Business[] }) {
             aria-label="Cari nama usaha di daftar admin"
             autoComplete="off"
             spellCheck={false}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setPage(1);
+            }}
             onKeyDown={(event) => {
               if (event.key === "Escape" && query) {
                 setQuery("");
+                setPage(1);
               }
             }}
           />
@@ -301,7 +313,10 @@ export function AdminList({ businesses }: { businesses: Business[] }) {
                     ? "border-ink bg-ink text-paper"
                     : "border-border bg-cream text-ink-soft hover:border-ink-soft"
                 )}
-                onClick={() => setStatus(option.value)}
+                onClick={() => {
+                  setStatus(option.value);
+                  setPage(1);
+                }}
                 aria-pressed={active}
               >
                 {option.label}
@@ -312,17 +327,22 @@ export function AdminList({ businesses }: { businesses: Business[] }) {
         </div>
       </div>
       <p className="admin-count field-hint mb-2.5 mt-0 text-xs leading-[1.45] text-ink-soft">
-        Menampilkan {filtered.length} dari {businesses.length} data usaha.
+        {paged.totalPages > 1
+          ? `Menampilkan ${paged.startIndex}â€“${paged.endIndex} dari ${filtered.length} data usaha.`
+          : `Menampilkan ${filtered.length} dari ${businesses.length} data usaha.`}
       </p>
 
       <div id="admin-table-region">
         {filtered.length === 0 ? (
           <div className="table-shell overflow-hidden rounded-[5px] border-[1.5px] border-ink bg-paper shadow-card">
             <div className="admin-empty flex flex-col items-center px-6 py-[54px] text-center">
-              <div className="empty-art mb-4 w-[150px]" aria-hidden="true">
-                <RawArt html={emptyBasket()} />
-              </div>
-              <h3 className="mb-1.5 mt-0 font-display text-[30px] font-normal">
+              <span
+                className="mb-4 grid size-12 place-items-center rounded-[4px] border-[1.5px] border-ink bg-surface text-primary"
+                aria-hidden="true"
+              >
+                <Icon name="search" />
+              </span>
+              <h3 className="mb-1.5 mt-0 font-display text-[clamp(1.55rem,2.8vw,1.9rem)] font-semibold leading-[1.12] tracking-[-0.02em]">
                 Tidak ada data yang cocok
               </h3>
               <p className="mb-[18px] mt-0 max-w-[40ch] text-[13px] text-ink-soft">
@@ -360,7 +380,7 @@ export function AdminList({ businesses }: { businesses: Business[] }) {
                 </tr>
               </thead>
               <tbody>
-                {filtered.map((business) => (
+                {paged.items.map((business) => (
                   <AdminRow
                     key={business.id}
                     business={business}
@@ -372,6 +392,14 @@ export function AdminList({ businesses }: { businesses: Business[] }) {
             </table>
           </div>
         )}
+        <Pagination
+          currentPage={paged.currentPage}
+          totalPages={paged.totalPages}
+          onPageChange={(nextPage) => {
+            setPage(nextPage);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }}
+        />
       </div>
       <Link
         href="/admin/usaha/baru"

@@ -24,7 +24,7 @@ export function SiteHeader({ mode }: { mode: "home" | "detail" | "notfound" }) {
         <nav className="public-nav flex items-center gap-1.5" aria-label="Navigasi utama">
           {mode === "home" ? (
             <a href="#daftar-lapak" className={NAV_LINK}>
-              Lapak warga
+              Daftar UMKM
             </a>
           ) : (
             <Link href="/" className={NAV_LINK}>

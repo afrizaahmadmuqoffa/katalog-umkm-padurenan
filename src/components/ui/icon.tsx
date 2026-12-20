@@ -12,6 +12,7 @@ const ICONS = {
   "arrow-left": <path d="M19 12H5M12 19l-7-7 7-7" />,
   "arrow-right": <path d="M5 12h14M12 5l7 7-7 7" />,
   "arrow-up-right": <path d="M7 17 17 7M7 7h10v10" />,
+  "chevron-left": <path d="m15 18-6-6 6-6" />,
   "chevron-right": <path d="m9 18 6-6-6-6" />,
   "map-pin": (
     <>

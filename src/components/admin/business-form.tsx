@@ -5,8 +5,6 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { DragEvent, FormEvent } from "react";
 import type { Business, BusinessSlug, BusinessStatus, Category } from "@/types";
-import { RawArt } from "@/components/art/art";
-import { lostThread } from "@/components/art/pixel-art";
 import { BusinessPhoto } from "@/components/public/business-photo";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
@@ -336,10 +334,13 @@ export function BusinessForm({
         </div>
         <div className="table-shell mt-6 overflow-hidden rounded-[5px] border-[1.5px] border-ink bg-paper shadow-card">
           <div className="admin-empty flex flex-col items-center px-6 py-[54px] text-center">
-            <div className="empty-art mb-4 w-[150px]" aria-hidden="true">
-              <RawArt html={lostThread()} />
-            </div>
-            <h3 className="mb-1.5 mt-0 font-display text-[30px] font-normal">
+            <span
+              className="mb-4 grid size-12 place-items-center rounded-[4px] border-[1.5px] border-ink bg-surface text-primary"
+              aria-hidden="true"
+            >
+              <Icon name="search" />
+            </span>
+            <h3 className="mb-1.5 mt-0 font-display text-[clamp(1.55rem,2.8vw,1.9rem)] font-semibold leading-[1.12] tracking-[-0.02em]">
               Data usaha tidak ditemukan
             </h3>
             <p className="mb-[18px] mt-0 max-w-[40ch] text-[13px] text-ink-soft">
@@ -366,7 +367,7 @@ export function BusinessForm({
       </div>
       <div className="admin-title-row relative flex items-end justify-between gap-5 border-b-[1.5px] border-ink pb-5">
         <div>
-          <h1 className="admin-title m-0 font-display text-[clamp(2.1rem,4vw,2.9rem)] font-normal leading-[0.95]">
+          <h1 className="admin-title m-0 font-display text-[clamp(2rem,3.6vw,2.65rem)] font-semibold leading-[1.05] tracking-[-0.022em]">
             {title}
           </h1>
           <p className="admin-subtitle mb-0 mt-[5px] text-[13px] text-ink-soft">
@@ -735,7 +736,7 @@ export function BusinessForm({
                 </span>
               </div>
               <p className={hintClasses} id="photo-hint">
-                Jika kosong, ilustrasi placeholder pixel akan tampil di publik.
+                Jika kosong, katalog memakai penanda “Belum ada foto” di publik.
               </p>
               {showProgress && (
                 <div className="upload-progress mt-2.5 h-2 overflow-hidden rounded-[2px] border-[1.5px] border-ink bg-paper">
@@ -761,6 +762,7 @@ export function BusinessForm({
                           name={existing?.name ?? "usaha baru"}
                           className="h-full w-full object-cover"
                           sizes="96px"
+                          compact
                         />
                       </div>
                     )}
@@ -805,7 +807,7 @@ export function BusinessForm({
 
         <aside className="form-side sticky top-6 grid gap-3.5" aria-label="Status dan aksi penyimpanan">
           <div className="publish-card relative rounded-[5px] border-[1.5px] border-ink bg-surface p-[18px] [&>*]:relative [&>*]:z-[1]">
-            <h2 className="mb-1 mt-0 font-display text-[26px] font-normal leading-none">Status data</h2>
+            <h2 className="mb-1 mt-0 font-display text-[clamp(1.4rem,2.2vw,1.65rem)] font-semibold leading-[1.12] tracking-[-0.02em]">Status data</h2>
             <p className={joinClasses(hintClasses, "mb-3.5")}>
               {existing?.status === "published"
                 ? "Data ini tampil di katalog publik."

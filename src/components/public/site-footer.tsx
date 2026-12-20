@@ -8,12 +8,12 @@ export function SiteFooter() {
               Katalog UMKM Bordir dan Konveksi Desa Padurenan
             </h2>
             <p className="m-0 text-[13px] leading-[1.6] text-[#D8C4A9]">
-              Satu tempat untuk menemukan lapak bordir dan konveksi warga Desa Padurenan.
+              Satu tempat untuk menemukan UMKM bordir dan konveksi warga Desa Padurenan.
             </p>
           </div>
         </div>
         <div className="footer-meta text-right text-xs leading-[1.7] text-[#D8C4A9]">
-          <span>&copy; {new Date().getFullYear()} Desa Padurenan</span>
+          <span>&copy; {new Date().getFullYear()} KKN UMKU</span>
         </div>
       </div>
     </footer>

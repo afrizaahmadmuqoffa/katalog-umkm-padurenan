@@ -7,6 +7,9 @@ import {
   isValidMapsUrl,
   missingFields,
   normalizePhone,
+  PAGE_SIZE,
+  paginateItems,
+  paginationRange,
   publishedBusinesses,
   slugify,
   uniqueSlug,
@@ -101,4 +104,35 @@ test("admin filtering supports status and incomplete modes", () => {
     filterAdminBusinesses(list, "", "draft").map((item) => item.id),
     ["b"]
   );
+});
+
+test("paginateItems limits each page to 12 items and clamps page bounds", () => {
+  assert.equal(PAGE_SIZE, 12);
+  const items = Array.from({ length: 23 }, (_, index) => index + 1);
+
+  const page1 = paginateItems(items, 1);
+  assert.deepEqual(page1.items, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+  assert.equal(page1.currentPage, 1);
+  assert.equal(page1.totalPages, 2);
+  assert.equal(page1.startIndex, 1);
+  assert.equal(page1.endIndex, 12);
+
+  const page3 = paginateItems(items, 99);
+  assert.deepEqual(page3.items, [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]);
+  assert.equal(page3.currentPage, 2);
+  assert.equal(page3.startIndex, 13);
+  assert.equal(page3.endIndex, 23);
+
+  const empty = paginateItems([], 2);
+  assert.deepEqual(empty.items, []);
+  assert.equal(empty.currentPage, 1);
+  assert.equal(empty.totalPages, 1);
+  assert.equal(empty.startIndex, 0);
+  assert.equal(empty.endIndex, 0);
+});
+
+test("paginationRange returns compact ranges with ellipsis when needed", () => {
+  assert.deepEqual(paginationRange(1, 5), [1, 2, 3, 4, 5]);
+  assert.deepEqual(paginationRange(5, 10), [1, "ellipsis", 4, 5, 6, "ellipsis", 10]);
+  assert.deepEqual(paginationRange(1, 10), [1, 2, "ellipsis", 10]);
 });

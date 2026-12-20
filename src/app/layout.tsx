@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Nunito, Press_Start_2P, VT323 } from "next/font/google";
+import { Fraunces, Nunito } from "next/font/google";
 import { AppProviders } from "@/components/providers/app-providers";
 import "./globals.css";
 
@@ -10,17 +10,9 @@ const nunito = Nunito({
   display: "swap",
 });
 
-const pressStart = Press_Start_2P({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-press-start",
-  display: "swap",
-});
-
-const vt323 = VT323({
-  subsets: ["latin"],
-  weight: "400",
-  variable: "--font-vt323",
+  variable: "--font-fraunces",
   display: "swap",
 });
 
@@ -41,7 +33,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="id"
-      className={`${nunito.variable} ${pressStart.variable} ${vt323.variable}`}
+      className={`${nunito.variable} ${fraunces.variable}`}
     >
       <body className="font-body antialiased">
         <a

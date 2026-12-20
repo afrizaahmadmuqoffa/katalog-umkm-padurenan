@@ -22,7 +22,7 @@ export function BusinessDetail({ business }: { business: Business }) {
         className="public-main min-h-[calc(100vh-var(--header-height)-200px)] animate-route-in"
         tabIndex={-1}
       >
-        <div className="detail-wrap mx-auto max-w-[1060px] px-7 pb-20 pt-[30px]">
+        <div className="detail-wrap mx-auto max-w-[760px] px-7 pb-20 pt-[30px]">
           <Link
             href="/"
             className="back-link mb-5 inline-flex min-h-11 items-center gap-[7px] rounded-[4px] py-0 pl-1 pr-2.5 text-sm font-black text-ink-soft no-underline hover:bg-surface hover:text-ink"
@@ -30,29 +30,25 @@ export function BusinessDetail({ business }: { business: Business }) {
             <Icon name="arrow-left" size="16" />
             Kembali ke katalog
           </Link>
-          <div className="detail-shell grid grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] items-start gap-11">
+          <div className="detail-shell flex flex-col gap-8">
             <div className="detail-photo relative rounded-[5px] border-2 border-ink bg-paper p-3 shadow-soft">
               <div className="detail-photo-frame relative aspect-[4/3] overflow-hidden rounded-[2px] border-[1.5px] border-dashed border-border bg-surface">
                 <BusinessPhoto
                   photoUrl={business.photo_url}
                   name={business.name}
                   className="h-full w-full object-cover"
-                  sizes="(max-width: 760px) 100vw, 50vw"
+                  sizes="(max-width: 820px) 100vw, 760px"
                 />
               </div>
-              <span className="detail-photo-tag absolute -bottom-[15px] left-[26px] inline-flex items-center gap-[7px] rounded-[2px] border-[1.5px] border-ink bg-accent px-3 py-[7px] text-[10.5px] font-black uppercase tracking-[0.1em] text-ink shadow-[0_4px_10px_rgba(59,42,30,0.12)]">
-                <Icon name="store" size="16" />
-                Lapak warga
-              </span>
             </div>
 
-            <div className="detail-info min-w-0 pt-1.5">
+            <div className="detail-info min-w-0">
               {business.categories.length > 0 && (
                 <div className="detail-tags mb-3.5 flex flex-wrap gap-[7px]">
                   <CategoryChips categories={business.categories} />
                 </div>
               )}
-              <h1 className="detail-title mb-3.5 mt-0 font-display text-[clamp(2.7rem,5.6vw,4.15rem)] font-normal leading-[0.92] tracking-[0.002em] text-ink">
+              <h1 className="detail-title mb-3.5 mt-0 font-display text-[clamp(2.15rem,4.5vw,3.25rem)] font-semibold leading-[1.04] tracking-[-0.022em] text-ink">
                 {business.name}
               </h1>
               {business.description && (

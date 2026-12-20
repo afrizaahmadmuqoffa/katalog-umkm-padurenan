@@ -73,7 +73,7 @@ function DialogHost({
           <div>
             <h2
               id="dialog-title"
-              className="m-0 mb-[3px] font-display text-[28px] font-normal leading-[0.95]"
+              className="m-0 mb-[3px] font-display text-[clamp(1.45rem,2.4vw,1.7rem)] font-semibold leading-[1.12] tracking-[-0.02em]"
             >
               {options.title}
             </h2>

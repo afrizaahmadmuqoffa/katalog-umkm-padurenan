@@ -120,6 +120,62 @@ export function filterAdminBusinesses(
     .sort((a, b) => a.name.localeCompare(b.name, "id"));
 }
 
+export const PAGE_SIZE = 12;
+
+export interface PaginatedResult<T> {
+  items: T[];
+  currentPage: number;
+  totalPages: number;
+  totalItems: number;
+  startIndex: number;
+  endIndex: number;
+}
+
+export function paginateItems<T>(
+  list: T[],
+  page: number,
+  pageSize = PAGE_SIZE
+): PaginatedResult<T> {
+  const safeSize = Math.max(1, Math.floor(pageSize));
+  const totalItems = list.length;
+  const totalPages = Math.max(1, Math.ceil(totalItems / safeSize));
+  const parsedPage = Number.isFinite(page) ? Math.floor(page) : 1;
+  const currentPage = Math.min(Math.max(1, parsedPage), totalPages);
+  const start = (currentPage - 1) * safeSize;
+  const end = Math.min(start + safeSize, totalItems);
+
+  return {
+    items: list.slice(start, end),
+    currentPage,
+    totalPages,
+    totalItems,
+    startIndex: totalItems === 0 ? 0 : start + 1,
+    endIndex: end,
+  };
+}
+
+export function paginationRange(
+  currentPage: number,
+  totalPages: number
+): Array<number | "ellipsis"> {
+  if (totalPages <= 7) {
+    return Array.from({ length: totalPages }, (_, index) => index + 1);
+  }
+
+  const pages: Array<number | "ellipsis"> = [1];
+  const left = Math.max(2, currentPage - 1);
+  const right = Math.min(totalPages - 1, currentPage + 1);
+
+  if (left > 2) pages.push("ellipsis");
+  for (let page = left; page <= right; page += 1) {
+    pages.push(page);
+  }
+  if (right < totalPages - 1) pages.push("ellipsis");
+  pages.push(totalPages);
+
+  return pages;
+}
+
 export function joinClasses(...values: Array<string | false | null | undefined>): string {
   return values.filter(Boolean).join(" ");
 }

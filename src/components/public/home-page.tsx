@@ -3,32 +3,36 @@
 import { useMemo, useRef, useState } from "react";
 import type { Business, CategoryFilter } from "@/types";
 import { useDocumentTitle } from "@/hooks/use-document-title";
-import { RawArt } from "@/components/art/art";
-import { emptyBasket, hero, spoolMark } from "@/components/art/pixel-art";
 import { BusinessCard } from "./business-card";
 import { SiteHeader } from "./site-header";
 import { SiteFooter } from "./site-footer";
 import { Icon } from "@/components/ui/icon";
 import { buttonClasses } from "@/components/ui/button";
+import { Pagination } from "@/components/ui/pagination";
 import {
   categoryLabel,
   countByCategory,
   filterPublic,
   joinClasses,
+  PAGE_SIZE,
+  paginateItems,
   publishedBusinesses,
 } from "@/lib/utils";
 
 export function HomePage({
   initialQuery,
   initialCategory,
+  initialPage = 1,
   businesses,
 }: {
   initialQuery: string;
   initialCategory: CategoryFilter;
+  initialPage?: number;
   businesses: Business[];
 }) {
   const [query, setQuery] = useState(initialQuery);
   const [category, setCategory] = useState<CategoryFilter>(initialCategory);
+  const [page, setPage] = useState(initialPage);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useDocumentTitle("Katalog UMKM Bordir dan Konveksi Desa Padurenan");
@@ -37,6 +41,10 @@ export function HomePage({
   const filtered = useMemo(
     () => filterPublic(all, query, category),
     [all, query, category]
+  );
+  const paged = useMemo(
+    () => paginateItems(filtered, page, PAGE_SIZE),
+    [filtered, page]
   );
 
   const chips = [
@@ -49,38 +57,49 @@ export function HomePage({
     },
   ];
 
-  function syncUrl(nextQuery: string, nextCategory: CategoryFilter) {
+  function syncUrl(nextQuery: string, nextCategory: CategoryFilter, nextPage = 1) {
     const params = new URLSearchParams();
     if (nextQuery.trim()) params.set("q", nextQuery.trim());
     if (nextCategory !== "semua") params.set("kategori", nextCategory);
+    if (nextPage > 1) params.set("halaman", String(nextPage));
     const next = params.toString() ? `/?${params.toString()}` : "/";
     window.history.replaceState(null, "", next);
   }
 
   function handleQuery(value: string) {
     setQuery(value);
-    syncUrl(value, category);
+    setPage(1);
+    syncUrl(value, category, 1);
   }
 
   function handleCategory(value: CategoryFilter) {
     setCategory(value);
-    syncUrl(query, value);
+    setPage(1);
+    syncUrl(query, value, 1);
   }
 
   function clearSearch() {
     setQuery("");
-    syncUrl("", category);
+    setPage(1);
+    syncUrl("", category, 1);
     inputRef.current?.focus();
   }
 
   function resetFilters() {
     setQuery("");
     setCategory("semua");
-    syncUrl("", "semua");
+    setPage(1);
+    syncUrl("", "semua", 1);
     inputRef.current?.focus();
   }
 
-  const resultLive = `${filtered.length} lapak ditemukan${
+  function handlePageChange(nextPage: number) {
+    setPage(nextPage);
+    syncUrl(query, category, nextPage);
+    document.getElementById("daftar-lapak")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  const resultLive = `${filtered.length} UMKM ditemukan${
     category !== "semua" ? ` kategori ${categoryLabel(category)}` : ""
   }${query ? ` dengan nama mengandung ${query}` : ""}.`;
 
@@ -92,19 +111,15 @@ export function HomePage({
         className="public-main min-h-[calc(100vh-var(--header-height)-200px)] animate-route-in"
         tabIndex={-1}
       >
-        <section className="hero mx-auto grid max-w-[1180px] grid-cols-[minmax(0,1.04fr)_minmax(0,0.96fr)] items-center gap-[52px] px-7 pb-7 pt-14" aria-labelledby="hero-title">
+        <section className="hero mx-auto max-w-[820px] px-7 pb-7 pt-14" aria-labelledby="hero-title">
           <div className="hero-copy min-w-0">
             <div className="hero-sign relative rounded-[4px] border-2 border-ink bg-surface px-8 pb-7 pt-[30px] shadow-soft">
-              <span className="sign-corner absolute -left-[5px] -top-[5px] z-[1] size-2 border-[1.5px] border-ink bg-accent" aria-hidden="true" />
-              <span className="sign-corner absolute -right-[5px] -top-[5px] z-[1] size-2 border-[1.5px] border-ink bg-accent" aria-hidden="true" />
-              <span className="sign-corner absolute -bottom-[5px] -left-[5px] z-[1] size-2 border-[1.5px] border-ink bg-accent" aria-hidden="true" />
-              <span className="sign-corner absolute -bottom-[5px] -right-[5px] z-[1] size-2 border-[1.5px] border-ink bg-accent" aria-hidden="true" />
               <h1
                 id="hero-title"
-                className="hero-title m-0 font-pixel text-[clamp(2rem,4.4vw,3.35rem)] leading-[1.12] tracking-[-0.035em] text-ink"
+                className="hero-title m-0 font-display text-[clamp(2.4rem,5.8vw,4.2rem)] font-semibold leading-[1.02] tracking-[-0.025em] text-ink"
               >
                 PADURENAN
-                <small className="mt-[18px] block font-display text-[clamp(2.35rem,5.4vw,4.1rem)] font-normal leading-[0.88] tracking-[0.005em] text-primary">
+                <small className="mt-4 block font-display text-[clamp(1.9rem,4.3vw,3.1rem)] font-medium leading-[1.06] tracking-[-0.02em] text-primary">
                   Bordir &amp; Konveksi
                 </small>
                 <span
@@ -196,41 +211,47 @@ export function HomePage({
               </div>
             </div>
           </div>
-
-          <div className="hero-art relative rounded-[5px] border-2 border-ink bg-paper p-3 shadow-soft">
-            <div className="hero-art-frame aspect-[5/4] overflow-hidden rounded-[2px] border-[1.5px] border-dashed border-border bg-surface">
-              <RawArt html={hero()} className="h-full w-full" />
-            </div>
-          </div>
         </section>
 
         <section className="catalog-section mx-auto max-w-[1180px] px-7 pb-20 pt-[52px]" id="daftar-lapak" aria-labelledby="catalog-title">
           <div className="section-head relative flex items-end justify-between gap-6 border-b-[1.5px] border-ink pb-[18px]">
             <div className="section-title-row flex min-w-0 items-center gap-3">
-              <span className="section-spool block h-5 w-[18px] shrink-0" aria-hidden="true">
-                <RawArt html={spoolMark()} className="h-full w-full" />
-              </span>
               <h2
                 id="catalog-title"
-                className="section-title m-0 font-display text-[clamp(2rem,4vw,2.85rem)] font-normal leading-[0.95] tracking-[0.005em]"
+                className="section-title m-0 font-display text-[clamp(1.9rem,3.6vw,2.6rem)] font-semibold leading-[1.08] tracking-[-0.022em]"
               >
-                Lapak warga
+                Daftar UMKM
               </h2>
             </div>
             <p className="result-meta m-0 text-right text-sm font-bold text-ink-soft">
-              Menampilkan <strong className="tabular-nums text-ink">{filtered.length}</strong>{" "}
-              dari {all.length} lapak
+              {paged.totalPages > 1 ? (
+                <>
+                  Menampilkan{" "}
+                  <strong className="tabular-nums text-ink">
+                    {paged.startIndex}&ndash;{paged.endIndex}
+                  </strong>{" "}
+                  dari {filtered.length} UMKM
+                </>
+              ) : (
+                <>
+                  Menampilkan <strong className="tabular-nums text-ink">{filtered.length}</strong>{" "}
+                  dari {all.length} UMKM
+                </>
+              )}
               {query ? <> untuk &ldquo;{query}&rdquo;</> : null}
             </p>
           </div>
           <div id="lapak-results">
             {filtered.length === 0 ? (
-              <div className="empty-state mt-7 flex flex-col items-center rounded-[5px] border-2 border-dashed border-border bg-paper px-7 pb-[52px] pt-12 text-center">
-                <div className="empty-art mb-[22px] w-[180px]" aria-hidden="true">
-                  <RawArt html={emptyBasket()} />
-                </div>
-                <h3 className="mb-2 mt-0 font-display text-[32px] font-normal leading-none">
-                  Belum ada lapak yang cocok
+              <div className="empty-state mt-7 flex flex-col items-center rounded-[5px] border-2 border-dashed border-border bg-paper px-7 py-11 text-center">
+                <span
+                  className="mb-4 grid size-12 place-items-center rounded-[4px] border-[1.5px] border-ink bg-surface text-primary"
+                  aria-hidden="true"
+                >
+                  <Icon name="search" />
+                </span>
+                <h3 className="mb-2 mt-0 font-display text-[clamp(1.6rem,3vw,2rem)] font-semibold leading-[1.12] tracking-[-0.02em]">
+                  Belum ada UMKM yang cocok
                 </h3>
                 <p className="mb-5 mt-0 max-w-[44ch] text-[15px] text-ink-soft">
                   Coba kata kunci lain atau tampilkan semua kategori. Data yang belum
@@ -243,16 +264,24 @@ export function HomePage({
                     onClick={resetFilters}
                   >
                     <Icon name="refresh" />
-                    Tampilkan semua lapak
+                    Tampilkan semua UMKM
                   </button>
                 </div>
               </div>
             ) : (
-              <div className="lapak-grid mt-7 grid grid-cols-3 gap-6">
-                {filtered.map((business) => (
-                  <BusinessCard key={business.id} business={business} />
-                ))}
-              </div>
+              <>
+                <div className="lapak-grid mt-7 grid grid-cols-3 gap-6">
+                  {paged.items.map((business) => (
+                    <BusinessCard key={business.id} business={business} />
+                  ))}
+                </div>
+                <Pagination
+                  currentPage={paged.currentPage}
+                  totalPages={paged.totalPages}
+                  onPageChange={handlePageChange}
+                  className="mt-8"
+                />
+              </>
             )}
           </div>
           <p className="sr-only" id="results-status" aria-live="polite">

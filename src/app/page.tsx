@@ -23,6 +23,8 @@ export default async function Page({
   const category: CategoryFilter = ["bordir", "konveksi"].includes(rawCategory)
     ? (rawCategory as CategoryFilter)
     : "semua";
+  const rawPage = typeof params.halaman === "string" ? Number.parseInt(params.halaman, 10) : 1;
+  const initialPage = Number.isFinite(rawPage) && rawPage > 0 ? rawPage : 1;
 
   const supabase = await createClient();
   const businesses = await listPublishedBusinesses(supabase);
@@ -31,6 +33,7 @@ export default async function Page({
     <HomePage
       initialQuery={query}
       initialCategory={category}
+      initialPage={initialPage}
       businesses={businesses}
     />
   );

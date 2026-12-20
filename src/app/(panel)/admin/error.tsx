@@ -15,7 +15,7 @@ export default function AdminError({
         <span className="mb-4 grid size-12 place-items-center rounded-[3px] border-[1.5px] border-error bg-error-soft text-error">
           <Icon name="alert" />
         </span>
-        <h2 className="mb-1.5 mt-0 font-display text-[30px] font-normal">
+        <h2 className="mb-1.5 mt-0 font-display text-[clamp(1.55rem,2.8vw,1.9rem)] font-semibold leading-[1.12] tracking-[-0.02em]">
           Ruang kelola gagal dimuat
         </h2>
         <p className="mb-[18px] mt-0 max-w-[42ch] text-[13px] text-ink-soft">
