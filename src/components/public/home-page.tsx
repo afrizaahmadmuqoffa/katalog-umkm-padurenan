@@ -35,7 +35,7 @@ export function HomePage({
   const [page, setPage] = useState(initialPage);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  useDocumentTitle("Katalog UMKM Bordir dan Konveksi Desa Padurenan");
+  useDocumentTitle("KABORNAN | Katalog Bordir dan Konveksi Desa Padurenan");
 
   const all = useMemo(() => publishedBusinesses(businesses), [businesses]);
   const filtered = useMemo(

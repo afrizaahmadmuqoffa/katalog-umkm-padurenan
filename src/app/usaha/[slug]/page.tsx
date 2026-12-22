@@ -15,13 +15,13 @@ export async function generateMetadata({
   const supabase = await createClient();
   const business = await getPublishedBusinessBySlug(supabase, slug);
 
-  if (!business) return { title: "Halaman tidak ditemukan â€” Katalog UMKM Padurenan" };
+  if (!business) return { title: "Halaman tidak ditemukan | KABORNAN" };
 
   return {
-    title: `${business.name} â€” Katalog UMKM Padurenan`,
+    title: `${business.name} | KABORNAN`,
     description:
       business.description ||
-      `Lihat informasi ${business.name} di Katalog UMKM Desa Padurenan.`,
+      `Lihat informasi ${business.name} di KABORNAN, katalog bordir dan konveksi Desa Padurenan.`,
   };
 }
 

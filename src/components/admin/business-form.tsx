@@ -76,8 +76,8 @@ export function BusinessForm({
   const title = existing ? "Edit usaha" : "Tambah usaha";
   useDocumentTitle(
     id && !existing
-      ? "Data tidak ditemukan — Ruang Kelola Padurenan"
-      : `${title} — Ruang Kelola Padurenan`
+      ? "Data tidak ditemukan | Ruang Kelola KABORNAN"
+      : `${title} | Ruang Kelola KABORNAN`
   );
 
   const slugPreview = useMemo(() => {

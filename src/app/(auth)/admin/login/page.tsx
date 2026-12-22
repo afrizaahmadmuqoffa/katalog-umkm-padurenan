@@ -6,7 +6,7 @@ import { LoginForm } from "@/components/admin/login-form";
 import { getAdminContext } from "@/lib/auth";
 
 export const metadata: Metadata = {
-  title: "Masuk ruang kelola â€” Katalog UMKM Padurenan",
+  title: "Masuk ruang kelola | KABORNAN",
   robots: {
     index: false,
     follow: false,

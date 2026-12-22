@@ -9,16 +9,11 @@ export function SiteHeader({ mode }: { mode: "home" | "detail" | "notfound" }) {
       <div className="header-inner mx-auto flex h-full max-w-[1180px] items-center justify-between gap-6 px-7">
         <Link
           href="/"
-          aria-label="Katalog UMKM Desa Padurenan, kembali ke beranda"
+          aria-label="KABORNAN, Katalog Bordir dan Konveksi Desa Padurenan, kembali ke beranda"
           className="brand inline-flex min-h-11 items-center no-underline"
         >
-          <span className="brand-copy flex flex-col gap-px leading-[1.2]">
-            <span className="brand-title text-[15px] font-black tracking-[0.01em]">
-              Katalog UMKM
-            </span>
-            <span className="brand-sub text-[11px] font-extrabold uppercase tracking-[0.14em] text-ink-soft">
-              Desa Padurenan
-            </span>
+          <span className="brand-title text-[15px] font-black tracking-[0.01em]">
+            KABORNAN
           </span>
         </Link>
         <nav className="public-nav flex items-center gap-1.5" aria-label="Navigasi utama">

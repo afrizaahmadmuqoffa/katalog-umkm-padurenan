@@ -6,7 +6,7 @@ import { requireAdminContext } from "@/lib/auth";
 import { listAdminBusinesses } from "@/lib/businesses";
 
 export const metadata: Metadata = {
-  title: "Daftar usaha â€” Ruang Kelola Padurenan",
+  title: "Daftar usaha | Ruang Kelola KABORNAN",
   robots: {
     index: false,
     follow: false,

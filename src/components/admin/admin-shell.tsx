@@ -48,12 +48,12 @@ export function AdminShell({
         <Link
           className="admin-brand flex items-center border-b-[1.5px] border-dashed border-[rgba(240,200,106,0.35)] px-2 pb-[22px] pt-1 no-underline"
           href="/admin"
-          aria-label="Ruang kelola katalog desa"
+          aria-label="Ruang kelola KABORNAN"
         >
           <div>
             <strong className="block text-sm leading-[1.2] text-paper">Ruang Kelola</strong>
             <span className="mt-0.5 block text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#C7B094]">
-              Desa Padurenan
+              KABORNAN
             </span>
           </div>
         </Link>

@@ -4,7 +4,7 @@ import { SiteFooter } from "@/components/public/site-footer";
 import { NotFoundContent } from "@/components/public/not-found-content";
 
 export const metadata: Metadata = {
-  title: "Halaman tidak ditemukan — Katalog UMKM Padurenan",
+  title: "Halaman tidak ditemukan | KABORNAN",
 };
 
 export default function NotFound() {

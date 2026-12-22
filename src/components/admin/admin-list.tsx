@@ -160,7 +160,7 @@ export function AdminList({ businesses }: { businesses: Business[] }) {
   const searchRef = useRef<HTMLInputElement>(null);
   const { quickPublish, deleteBusinessFlow } = useAdminActions();
 
-  useDocumentTitle("Daftar usaha â€” Ruang Kelola Padurenan");
+  useDocumentTitle("Daftar usaha | Ruang Kelola KABORNAN");
 
   const filtered = useMemo(
     () => filterAdminBusinesses(businesses, query, status),

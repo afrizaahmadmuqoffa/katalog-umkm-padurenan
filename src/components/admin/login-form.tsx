@@ -22,7 +22,7 @@ export function LoginForm() {
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
 
-  useDocumentTitle("Masuk ruang kelola — Katalog UMKM Padurenan");
+  useDocumentTitle("Masuk ruang kelola | KABORNAN");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -69,9 +69,9 @@ export function LoginForm() {
         <div className="login-card relative w-full rounded-[5px] border-2 border-ink bg-paper px-[34px] pb-[30px] pt-[34px] shadow-soft [&>*]:relative [&>*]:z-[1]">
           <div className="login-brand mb-[22px] flex items-center gap-2.5">
             <div>
-              <strong className="block text-[13px] leading-[1.3]">Katalog UMKM</strong>
+              <strong className="block text-[13px] leading-[1.3]">KABORNAN</strong>
               <span className="block text-[9.5px] font-extrabold uppercase tracking-[0.12em] text-ink-soft">
-                Desa Padurenan
+                Katalog Bordir &amp; Konveksi
               </span>
             </div>
           </div>

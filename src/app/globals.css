@@ -483,10 +483,6 @@ dialog::backdrop {
     font-size: 13.5px;
   }
 
-  .brand-sub {
-    font-size: 9.5px;
-  }
-
   .public-nav .nav-link {
     padding: 0 10px;
     font-size: 13px;
@@ -745,10 +741,6 @@ dialog::backdrop {
 }
 
 @media (max-width: 520px) {
-  .brand-sub {
-    display: none;
-  }
-
   .public-nav .nav-link {
     display: none;
   }

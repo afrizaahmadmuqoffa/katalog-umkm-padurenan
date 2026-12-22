@@ -7,9 +7,9 @@ import { createClient } from "@/lib/supabase/server";
 import type { CategoryFilter } from "@/types";
 
 export const metadata: Metadata = {
-  title: "Katalog UMKM Bordir dan Konveksi Desa Padurenan",
+  title: "KABORNAN | Katalog Bordir dan Konveksi Desa Padurenan",
   description:
-    "Katalog UMKM bordir dan konveksi warga Desa Padurenan. Cari lapak, lihat detail, lalu hubungi langsung melalui WhatsApp atau Google Maps.",
+    "KABORNAN, katalog bordir dan konveksi warga Desa Padurenan. Cari lapak, lihat detail, lalu hubungi langsung melalui WhatsApp atau Google Maps.",
 };
 
 export default async function Page({
