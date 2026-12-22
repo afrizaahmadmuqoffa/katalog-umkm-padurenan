@@ -10,11 +10,12 @@ export function SiteHeader({ mode }: { mode: "home" | "detail" | "notfound" }) {
         <Link
           href="/"
           aria-label="KABORNAN, Katalog Bordir dan Konveksi Desa Padurenan, kembali ke beranda"
-          className="brand inline-flex min-h-11 items-center no-underline"
+          className="brand inline-flex min-h-11 flex-col items-start justify-center gap-0.5 no-underline"
         >
           <span className="brand-title text-[15px] font-black tracking-[0.01em]">
             KABORNAN
           </span>
+          <span className="brand-sub">Katalog Bordir dan Konveksi Desa Padurenan</span>
         </Link>
         <nav className="public-nav flex items-center gap-1.5" aria-label="Navigasi utama">
           {mode === "home" ? (

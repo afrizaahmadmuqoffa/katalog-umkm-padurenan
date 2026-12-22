@@ -149,6 +149,15 @@ p {
   display: none !important;
 }
 
+.brand-sub {
+  max-width: 270px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-soft);
+}
+
 .site-header::after {
   content: "";
   position: absolute;
@@ -481,6 +490,11 @@ dialog::backdrop {
 
   .brand-title {
     font-size: 13.5px;
+  }
+
+  .brand-sub {
+    max-width: 240px;
+    font-size: 9.5px;
   }
 
   .public-nav .nav-link {
